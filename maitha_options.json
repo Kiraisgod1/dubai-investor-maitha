@@ -100,11 +100,39 @@
     "zayed_city_sales_aed": "5.3B"
   },
   "excluded_benchmark": {
-    "name": "Sobha City / River Cove Residences (G401, A221)",
-    "public_phase_price": "AED 2.82M+ (initial 2.4-2.5M)",
-    "plan": "30/70 (Q4 2029)",
+    "name": "Sobha City Abu Dhabi (River Cove & Nautilus — Official Proposals Verified)",
+    "units": [
+      {
+        "ref": "SCY-RC-G401",
+        "building": "River Cove Residences — Tower G, Floor 4",
+        "view": "Canal & Amenity View",
+        "price_aed": 3038652,
+        "total_sqft": 1012.88,
+        "suite_sqft": 813.43,
+        "balcony_sqft": 199.46,
+        "price_per_sqft_aed": 3000,
+        "handover": "Q4 2029",
+        "plan": "30/70 (20% AED 607,730 booking · 5% M12 AED 151,933 · 5% M24 AED 151,933 · 70% handover AED 2,127,056)",
+        "pre_reg_aed": 121546,
+        "admin_aed": 1150
+      },
+      {
+        "ref": "SCY-NT-A221",
+        "building": "Nautilus Residences — Tower A, Floor 2 (2BR + Maid's + Store)",
+        "view": "Canal View",
+        "price_aed": 4049571,
+        "total_sqft": 1327.73,
+        "suite_sqft": 1106.21,
+        "balcony_sqft": 221.52,
+        "price_per_sqft_aed": 3050,
+        "handover": "Q4 2029",
+        "plan": "30/70 (20% AED 809,914 booking · 5% M12 AED 202,479 · 5% M24 AED 202,479 · 70% handover AED 2,834,699)",
+        "pre_reg_aed": 161983,
+        "admin_aed": 1150
+      }
+    ],
     "sobha_reliability_pct": 93.8,
     "disney_distance_claim": "10 km / 15 min (PDF p.2 — do NOT attribute to Granada II)",
-    "reason": "Public phase exceeds AED 2.0M apartment cap; exact G401/A221 PDF prices pending verification."
+    "reason": "Formally verified from official Sobha Unit Proposal PDFs (p.8). Both exceed the strict AED 2.0M apartment cap at AED 3,000–3,050/sqft."
   }
 }
