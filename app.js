@@ -83,7 +83,30 @@
       navVideos: "Official Films & PDFs",
       navMatrix: "Side-by-Side Comparison",
       navSim: "Cashflow & Mortgage Sim",
+      navMortgage: "Emirati Mortgage Calculator",
       navTrend: "DAMAC Hills DLD Trend",
+      mtgKicker: "UAE National Financing Desk",
+      mtgTitle: "Emirati Mortgage Simulator (Up to 85% LTV)",
+      mtgDesc: "Tailored for UAE Nationals with assured bank eligibility: model 40% handover financing or up to 85% LTV equity leverage, Islamic (Murabaha/Ijara) or conventional rates, and see how rental income covers the monthly installment.",
+      mtgTypeIslamic: "Islamic (Murabaha / Ijara)",
+      mtgTypeConv: "Conventional Fixed",
+      mtgPreset40: "40% Handover Balance",
+      mtgPreset65: "65% Equity Leverage",
+      mtgPreset85: "85% Max Emirati LTV",
+      mtgLblLtv: "Loan-to-Value (LTV %)",
+      mtgLblRate: "Annual Profit / Interest Rate",
+      mtgLblYears: "Loan Tenure",
+      mtgUaeNote: "UAE National Priority: Up to 85% LTV (≤ AED 5M) · Max 25-year tenure · 50% Central Bank DBR cap · ADIB / DIB / FAB Islamic / ENBD eligible",
+      mtgOutLoan: "Financed Loan Amount",
+      mtgOutPay: "Monthly Bank Installment",
+      mtgOutRent: "Projected Monthly Rent (Net Opex)",
+      mtgOutSurplus: "Net Monthly Surplus After Bank",
+      mtgOutCov: "Rent-to-Mortgage Coverage",
+      mtgOutSalary: "Min. Salary Guide (50% DBR)",
+      mtgOutPrin: "Principal",
+      mtgOutInt: "Total Profit / Interest",
+      mtgOutTotal: "Total Repaid",
+      mtgOutRegFee: "Est. DLD Mortgage Reg. (0.25% + AED 290) & Valuation",
       navGallery: "Gallery & Floor Plans",
       navAudit: "Advisory Observations",
       lblLang: "Language",
@@ -154,7 +177,30 @@
       navVideos: "الأفلام وملفات PDF",
       navMatrix: "المقارنة الشاملة",
       navSim: "محاكي التدفق والتمويل",
+      navMortgage: "حاسبة التمويل للمواطنين",
       navTrend: "اتجاهات داماك هيلز",
+      mtgKicker: "مكتب تمويل المواطنين الإماراتيين",
+      mtgTitle: "محاكي التمويل العقاري للإماراتيين (حتى 85%)",
+      mtgDesc: "مصمم للمواطنين الإماراتيين بأهلية بنكية مضمونة: احسب تمويل رصيد التسليم 40% أو حتى 85% من قيمة العقار بنظام إسلامي (مرابحة/إجارة) أو تقليدي، وشاهد تغطية الإيجار للقسط الشهري.",
+      mtgTypeIslamic: "إسلامي (مرابحة / إجارة)",
+      mtgTypeConv: "تقليدي ثابت",
+      mtgPreset40: "40% رصيد التسليم",
+      mtgPreset65: "65% رافعة مالية",
+      mtgPreset85: "85% حد المواطنين",
+      mtgLblLtv: "نسبة التمويل (LTV %)",
+      mtgLblRate: "معدل الربح / الفائدة السنوي",
+      mtgLblYears: "مدة التمويل",
+      mtgUaeNote: "أولوية المواطنين الإماراتيين: تمويل حتى 85% (≤ 5 مليون درهم) · حتى 25 سنة · سقف التزام 50% · متاح لدى ADIB / DIB / FAB الإسلامي / ENBD",
+      mtgOutLoan: "مبلغ التمويل المعتمد",
+      mtgOutPay: "القسط الشهري للبنك",
+      mtgOutRent: "الإيجار الشهري المتوقع (صافي المصاريف)",
+      mtgOutSurplus: "الفائض الشهري بعد القسط",
+      mtgOutCov: "نسبة تغطية الإيجار للقسط",
+      mtgOutSalary: "الحد الأدنى للراتب (50% DBR)",
+      mtgOutPrin: "أصل التمويل",
+      mtgOutInt: "إجمالي الربح / الفائدة",
+      mtgOutTotal: "إجمالي السداد",
+      mtgOutRegFee: "رسوم تسجيل الرهن (0.25% + 290 درهم) والتقييم",
       navGallery: "الصور والمخططات",
       navAudit: "الملاحظات الاستشارية",
       lblLang: "اللغة",
@@ -192,6 +238,14 @@
     apprPct: 11.2,
     yieldPct: 7.8,
     ratePct: 4.5
+  };
+
+  let mtgState = {
+    project: "damac",
+    type: "islamic",
+    ltvPct: 40,
+    ratePct: 3.99,
+    years: 25
   };
 
   function fmtMoney(aed) {
@@ -236,11 +290,16 @@
     document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
       el.textContent = state.lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
     });
-    document.querySelectorAll(".sim-tab").forEach((btn) => {
+    document.querySelectorAll(".sim-tab[data-project]").forEach((btn) => {
       const p = PROJECTS[btn.dataset.project];
       if (p) btn.textContent = state.lang === "ar" ? p.nameAr : p.nameEn;
     });
+    document.querySelectorAll(".mtg-tab[data-mtg-project]").forEach((btn) => {
+      const p = PROJECTS[btn.dataset.mtgProject];
+      if (p) btn.textContent = (state.lang === "ar" ? p.nameAr : p.nameEn) + " · " + fmtMoney(p.price);
+    });
     renderSimulator();
+    renderMortgage();
   }
 
   function computeOption(p, apprPct, yieldPct, ratePct) {
@@ -305,6 +364,51 @@
     }).join("");
   }
 
+  function renderMortgage() {
+    const loanEl = document.getElementById("mtg-loan-amt");
+    if (!loanEl) return;
+    const p = PROJECTS[mtgState.project];
+    const loan = p.price * (mtgState.ltvPct / 100);
+    const monthlyPay = monthlyMortgage(loan, mtgState.ratePct, mtgState.years);
+    const totalRepaid = monthlyPay * mtgState.years * 12;
+    const totalInterest = Math.max(0, totalRepaid - loan);
+    const monthlyRentNet = (p.price * (p.defaultYield / 100) - p.opex) / 12;
+    const surplus = monthlyRentNet - monthlyPay;
+    const coverage = monthlyPay > 0 ? monthlyRentNet / monthlyPay : 0;
+    const minSalary = monthlyPay * 2;
+    const regFee = loan * 0.0025 + 290 + 3000;
+
+    const moUnit = state.lang === "ar" ? "/شهريًا" : "/mo";
+    const yrUnit = state.lang === "ar" ? " سنة" : " yrs";
+    const covUnit = state.lang === "ar" ? "× مغطى" : "x covered";
+
+    document.getElementById("mtg-ltv-val").textContent = mtgState.ltvPct + "%";
+    document.getElementById("mtg-rate-val").textContent = mtgState.ratePct.toFixed(2) + "%";
+    document.getElementById("mtg-years-val").textContent = mtgState.years + yrUnit;
+
+    loanEl.textContent = fmtMoney(loan);
+    document.getElementById("mtg-monthly-pay").textContent = fmtMoney(monthlyPay) + moUnit;
+    document.getElementById("mtg-monthly-rent").textContent = fmtMoney(monthlyRentNet) + moUnit;
+
+    const surEl = document.getElementById("mtg-monthly-surplus");
+    surEl.textContent = (surplus >= 0 ? "+" : "") + fmtMoney(surplus) + moUnit;
+    surEl.style.color = surplus >= 0 ? "var(--emerald)" : "#B91C1C";
+
+    const covEl = document.getElementById("mtg-coverage");
+    covEl.textContent = coverage.toFixed(2) + covUnit;
+    covEl.style.color = coverage >= 1.0 ? "var(--emerald)" : "var(--brass)";
+
+    document.getElementById("mtg-min-salary").textContent = fmtMoney(minSalary) + moUnit;
+
+    const prinPct = totalRepaid > 0 ? (loan / totalRepaid) * 100 : 100;
+    document.getElementById("mtg-bar-principal").style.width = `${prinPct.toFixed(1)}%`;
+    document.getElementById("mtg-bar-interest").style.width = `${(100 - prinPct).toFixed(1)}%`;
+    document.getElementById("mtg-total-principal").textContent = fmtMoney(loan);
+    document.getElementById("mtg-total-interest").textContent = fmtMoney(totalInterest);
+    document.getElementById("mtg-total-repaid").textContent = fmtMoney(totalRepaid);
+    document.getElementById("mtg-reg-fee").textContent = fmtMoney(regFee);
+  }
+
   // Drawer
   const drawer = document.getElementById("side-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
@@ -322,6 +426,11 @@
       document.querySelectorAll("[data-set-curr]").forEach((b) => b.classList.toggle("active", b.dataset.setCurr === state.currency));
       updateCurrencyDisplays();
       renderSimulator();
+      renderMortgage();
+      document.querySelectorAll(".mtg-tab[data-mtg-project]").forEach((btn) => {
+        const p = PROJECTS[btn.dataset.mtgProject];
+        if (p) btn.textContent = (state.lang === "ar" ? p.nameAr : p.nameEn) + " · " + fmtMoney(p.price);
+      });
     });
   });
 
@@ -342,7 +451,7 @@
   });
 
   // Project Tabs (load each project's projected growth & yield)
-  document.querySelectorAll(".sim-tab").forEach((tab) => {
+  document.querySelectorAll(".sim-tab[data-project]").forEach((tab) => {
     tab.addEventListener("click", () => {
       const p = PROJECTS[tab.dataset.project];
       if (!p) return;
@@ -351,10 +460,53 @@
       state.yieldPct = p.defaultYield;
       document.getElementById("sim-appr").value = state.apprPct;
       document.getElementById("sim-yield").value = state.yieldPct;
-      document.querySelectorAll(".sim-tab").forEach((t) => t.classList.toggle("active", t.dataset.project === state.selected));
+      document.querySelectorAll(".sim-tab[data-project]").forEach((t) => t.classList.toggle("active", t.dataset.project === state.selected));
       renderSimulator();
     });
   });
+
+  // Emirati Mortgage Simulator Controls
+  document.querySelectorAll(".mtg-tab[data-mtg-project]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const p = PROJECTS[tab.dataset.mtgProject];
+      if (!p) return;
+      mtgState.project = p.id;
+      document.querySelectorAll(".mtg-tab[data-mtg-project]").forEach((t) => t.classList.toggle("active", t.dataset.mtgProject === mtgState.project));
+      renderMortgage();
+    });
+  });
+
+  document.querySelectorAll(".mtg-type-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      mtgState.type = btn.dataset.mtgType;
+      mtgState.ratePct = mtgState.type === "islamic" ? 3.99 : 4.25;
+      document.getElementById("mtg-rate").value = mtgState.ratePct;
+      document.querySelectorAll(".mtg-type-btn").forEach((b) => b.classList.toggle("active", b.dataset.mtgType === mtgState.type));
+      renderMortgage();
+    });
+  });
+
+  document.querySelectorAll(".mtg-preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      mtgState.ltvPct = parseInt(btn.dataset.ltv, 10);
+      document.getElementById("mtg-ltv").value = mtgState.ltvPct;
+      document.querySelectorAll(".mtg-preset-btn").forEach((b) => b.classList.toggle("active", parseInt(b.dataset.ltv, 10) === mtgState.ltvPct));
+      renderMortgage();
+    });
+  });
+
+  const mtgLtvEl = document.getElementById("mtg-ltv");
+  if (mtgLtvEl) {
+    mtgLtvEl.addEventListener("input", (e) => {
+      mtgState.ltvPct = parseInt(e.target.value, 10);
+      document.querySelectorAll(".mtg-preset-btn").forEach((b) => b.classList.toggle("active", parseInt(b.dataset.ltv, 10) === mtgState.ltvPct));
+      renderMortgage();
+    });
+  }
+  const mtgRateEl = document.getElementById("mtg-rate");
+  if (mtgRateEl) mtgRateEl.addEventListener("input", (e) => { mtgState.ratePct = parseFloat(e.target.value); renderMortgage(); });
+  const mtgYearsEl = document.getElementById("mtg-years");
+  if (mtgYearsEl) mtgYearsEl.addEventListener("input", (e) => { mtgState.years = parseInt(e.target.value, 10); renderMortgage(); });
 
   document.getElementById("sim-yield").addEventListener("input", (e) => { state.yieldPct = parseFloat(e.target.value); renderSimulator(); });
   document.getElementById("sim-appr").addEventListener("input", (e) => { state.apprPct = parseFloat(e.target.value); renderSimulator(); });

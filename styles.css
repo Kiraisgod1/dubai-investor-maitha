@@ -692,6 +692,68 @@ html.theme-dark .btn-brass {
   color: var(--brass);
 }
 
+/* Emirati Mortgage Simulator */
+.mtg-type-row,
+.mtg-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mtg-type-btn,
+.mtg-preset-btn {
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mtg-type-btn.active,
+.mtg-preset-btn.active {
+  background: var(--brass-soft);
+  border-color: var(--brass-border);
+  color: var(--brass);
+}
+
+.uae-badge-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(23, 106, 78, 0.08);
+  border: 1px solid rgba(23, 106, 78, 0.24);
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mtg-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 440px) {
+  .mtg-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mtg-kpi-highlight {
+  border-color: var(--brass-border) !important;
+  background: var(--brass-soft) !important;
+}
+
+.mtg-kpi-highlight strong {
+  color: var(--brass);
+}
+
 @media (min-width: 860px) {
   .options-grid.single-option .property-card {
     display: grid;
