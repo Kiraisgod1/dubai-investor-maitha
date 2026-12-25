@@ -273,9 +273,11 @@ button, a {
 
 html[dir="rtl"] .drawer-panel {
   transform: translateX(-102%);
+  box-shadow: 18px 0 48px rgba(0, 0, 0, 0.22);
 }
 
-.drawer-panel.open {
+.drawer-panel.open,
+html[dir="rtl"] .drawer-panel.open {
   transform: translateX(0);
 }
 
