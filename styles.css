@@ -574,11 +574,30 @@ html.theme-dark .btn-brass {
   margin-top: 2px;
 }
 
-/* Bento 3 Options Grid */
+/* Bento Options Grid */
 .options-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+}
+
+.options-grid.single-option {
+  grid-template-columns: 1fr;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+@media (min-width: 860px) {
+  .options-grid.single-option .property-card {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
+  }
+
+  .options-grid.single-option .card-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
 }
 
 .property-card {
