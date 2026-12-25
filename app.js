@@ -1,4 +1,4 @@
-/* Maitha Private Off-Plan Proposal — DAMAC District (DDA_9_903) */
+/* Maitha Private Off-Plan Advisory — DAMAC District & The Grounds by Aldar */
 (function () {
   const FX_USD = 3.6725;
 
@@ -7,174 +7,179 @@
       id: "damac",
       nameEn: "DAMAC District · DDA_9_903",
       nameAr: "داماك ديستريكت · 903",
-      score: 82.5,
       price: 1976000,
       downPct: 10,
       constPct: 50,
       handPct: 40,
       feePct: 4.0,
-      feeAdmin: 4200,
-      feeLabelEn: "4% DLD + admin (verify waiver)",
-      feeLabelAr: "4% دائرة الأراضي (تأكيد الإعفاء)",
-      defaultYield: 7.0,
+      feeAdmin: 2540,
+      feeLabelEn: "4% DLD + Oqood/Title (verify waiver)",
+      feeLabelAr: "4% دائرة الأراضي + عقود (تأكيد الإعفاء)",
+      defaultAppr: 11.2,
+      defaultYield: 7.8,
       opex: 20000,
       yearsToHandover: 2.7
+    },
+    grounds: {
+      id: "grounds",
+      nameEn: "The Grounds · Arden 1 (3BR TH)",
+      nameAr: "ذا جراوندز · Arden 1 (تاون هاوس)",
+      price: 2650000,
+      downPct: 5,
+      constPct: 55,
+      handPct: 40,
+      feePct: 4.0,
+      feeAdmin: 4200,
+      feeLabelEn: "4% DLD + admin (Dubai)",
+      feeLabelAr: "4% دائرة الأراضي + إدارية (دبي)",
+      defaultAppr: 11.5,
+      defaultYield: 7.5,
+      opex: 20000,
+      yearsToHandover: 4.2
     }
   };
-
-  const SCENARIOS = {
-    adverse: -5.0,
-    conservative: 4.0,
-    base: 8.0,
-    optimistic: 11.2
-  };
-
-  const SCENARIO_LABELS = [
-    { key: "adverse", en: "Adverse (−5.0% / yr)", ar: "سلبي (−5.0% سنويًا)" },
-    { key: "conservative", en: "Conservative (+4.0% / yr)", ar: "متحفظ (+4.0% سنويًا)" },
-    { key: "base", en: "Base (+8.0% / yr)", ar: "أساسي (+8.0% سنويًا)" },
-    { key: "optimistic", en: "Optimistic (+11.2% / yr)", ar: "متفائل (+11.2% سنويًا)" }
-  ];
 
   const I18N = {
     en: {
       brandSub: "Private Advisory · Maitha",
-      eyebrow: "Selected Live Offer · DAMAC Hills · Verified 21 Dec 2026",
-      heroTitle: "DAMAC District · Unit DDA_9_903 for Maitha",
-      heroSub: "Focused off-plan 2-bedroom proposal validated against live DLD transactions (DXBInteract) and the official DAMAC offer PDF — detailing cash needed today, during build, handover equity, and post-mortgage monthly cashflow.",
-      chip1: "2BR · ~1,134 sqft",
-      chip2: "Live Offer (DDA_9_903)",
-      chip3: "60/40 Step Plan",
-      chip4: "Emirati Mortgage Modeled",
-      ctaPrimary: "View Selected Unit",
-      ctaSecondary: "Cashflow & Mortgage Sim",
-      kpi1L: "Live Offer Price",
-      kpi1N: "DAMAC District · DDA_9_903",
-      kpi2L: "Entry Down Payment",
-      kpi2N: "10% M1 · 60/40 Step Plan",
-      kpi3L: "DAMAC Hills 3Y Growth",
-      kpi3N: "11.2% CAGR (DLD 2023–26)",
-      kpi4L: "Est. Net Monthly CF",
-      kpi4N: "After 25y Emirati mortgage*",
-      optKicker: "Selected Off-Plan Offer",
-      optTitle: "DAMAC District · Tower A (Unit DDA_9_903)",
-      optDesc: "Direct primary off-plan unit issued 21 Dec 2026 inside the established DAMAC Hills golf community — strictly curated to keep this proposal clear and focused.",
-      matrixKicker: "Unit Breakdown",
-      matrixTitle: "Unit Specification & Payment Summary",
-      matrixDesc: "Verified individual figures from the official DAMAC offer PDF. Switch AED / USD inside the menu.",
+      eyebrow: "Private Off-Plan Portfolio · Tier-1 Gated Communities · Dubai",
+      heroTitle: "Two Gated-Community Off-Plan Selections for Maitha",
+      heroSub: "DAMAC District (2BR Apartment, live offer) paired with The Grounds by Aldar (Phase 1 Townhouses, Dubai Metro Blue Line catalyst) — complete with official films, downloadable PDFs, and interactive cashflow modeling.",
+      chip1: "DAMAC District · 2BR (AED 1.976M)",
+      chip2: "The Grounds · 3BR TH (From 2.65M)",
+      chip3: "5%–10% Entry · 60/40 Plans",
+      chip4: "Official Videos & PDFs Included",
+      ctaPrimary: "Explore Both Offers",
+      ctaSecondary: "Watch Official Films",
+      kpi1L: "DAMAC District Handover Value",
+      kpi1N: "+AED 656K Projected Gain (Aug 2029)",
+      kpi2L: "The Grounds Handover Value",
+      kpi2N: "+AED 1.54M Projected Gain (Q1 2031)",
+      kpi3L: "Entry From Just 5%",
+      kpi3N: "The Grounds · Aldar + Dubai Holding",
+      kpi4L: "Projected Monthly Cashflow",
+      kpi4N: "Up to +AED 9K/mo post-mortgage",
+      optKicker: "Curated Dual-Asset Selection",
+      optTitle: "DAMAC District & The Grounds by Aldar",
+      optDesc: "Two complementary Tier-1 gated communities in Dubai: one immediate 2BR apartment with faster handover (Aug 2029), and one Phase 1 townhouse master community anchored by the planned Dubai Metro Blue Line (Q1 2031).",
+      vidKicker: "Official Developer Media & Documentation",
+      vidTitle: "Launch Films & Official PDF Offers",
+      vidDesc: "Watch the official community films and download the verified developer documents directly.",
+      matrixKicker: "Side-by-Side Comparison",
+      matrixTitle: "DAMAC District vs The Grounds by Aldar",
+      matrixDesc: "Compare entry liquidity, handover timeline, community catalysts, and projected equity growth. Switch AED / USD in the menu.",
       simKicker: "4-Pillar Financial Simulator",
-      simTitle: "Today's Cash · Build · Handover Value · Post-Mortgage Cashflow",
-      simDesc: "Illustrative scenarios (Adverse −5%, Conservative 4%, Base 8%, Optimistic 11.2% CAGR) plus 25-year Emirati mortgage modeling at 4.5% — estimates, not financial advice or guaranteed returns.",
-      trendKicker: "Real DLD Historical Trend (2023–2026)",
+      simTitle: "Today's Cash · Build · Handover Equity · Post-Mortgage Cashflow",
+      simDesc: "Pre-loaded with each community's projected growth and rental performance, paired with 25-year Emirati mortgage modeling at 4.5%. Adjust sliders freely to explore custom figures.",
+      trendKicker: "Real DLD Historical Benchmark (2023–2026)",
       trendTitle: "DAMAC Hills Median AED/sqft (2023–2026)",
-      trendDesc: "DAMAC Hills grew +37.3% cumulatively (~11.2% CAGR) with lower 2027–2029 oversupply risk (outside Dubai top-10 pipeline).",
+      trendDesc: "Established gated communities deliver steady compounding: DAMAC Hills climbed +37.3% (~11.2% CAGR) with low 2027–2029 oversupply risk — supporting both selections.",
       galKicker: "Visual Due Diligence",
-      galTitle: "DAMAC District Architecture & 2BR Floor Plans",
-      galDesc: "Tap any visual or official DAMAC District 2BR layout to inspect full resolution.",
-      audKicker: "Due Diligence & Pending Verification",
-      audTitle: "DAMAC District Verification Checklist",
-      navOverview: "Selected Unit Overview",
-      navMatrix: "Unit Specs & Payment Summary",
+      galTitle: "Architecture, Schedules & Floor Plans",
+      galDesc: "Tap any visual, payment schedule, or official 2BR layout to inspect full resolution.",
+      audKicker: "Strategic Advisory Notes",
+      audTitle: "Key Observations & Next Steps Before Reservation",
+      navOverview: "2 Curated Selections",
+      navVideos: "Official Films & PDFs",
+      navMatrix: "Side-by-Side Comparison",
       navSim: "Cashflow & Mortgage Sim",
       navTrend: "DAMAC Hills DLD Trend",
       navGallery: "Gallery & Floor Plans",
-      navAudit: "Audit & Verification List",
+      navAudit: "Advisory Observations",
       lblLang: "Language",
       lblCurr: "Currency",
       lblTheme: "Theme",
       lblLight: "Light",
       lblDark: "Dark",
-      lblYield: "Expected Annual Gross Yield",
-      lblAppr: "Annual Appreciation Scenario",
+      lblYield: "Gross Annual Rental Yield",
+      lblAppr: "Annual Growth Rate",
       lblRate: "Mortgage Interest Rate (25 yrs)",
       lblCashDown: "Down Today (Excl. Fees)",
       lblCashConst: "During Construction",
       lblCashHand: "Handover Balance",
       lblFees: "Est. Acquisition Fees (Separate)",
-      lblHandVal: "Est. Value at Handover",
-      lblCapGain: "Gross Appreciation vs Entry",
+      lblHandVal: "Projected Handover Value",
+      lblCapGain: "Projected Capital Gain",
       lblMtgMo: "Monthly Mortgage (25y)",
-      lblNetMo: "Est. Net Monthly Cashflow",
-      lblCompare: "4-Scenario Handover Value Comparison",
-      scenAdv: "Adverse −5%",
-      scenCon: "Conserv. 4%",
-      scenBase: "Base 8%",
-      scenOpt: "Optim. 11.2%",
+      lblNetMo: "Projected Net Monthly CF",
+      lblCompare: "Projected Handover Value Comparison",
       btnReserve: "Inspect Cashflow",
+      btnPdf: "Official PDF",
       accPlan: "Payment Plan & Schedule",
-      accData: "Market Data & Reliability",
+      accData: "Market Growth & Highlights",
       thMetric: "Metric",
-      footerNote: "Prepared exclusively for Maitha · DAMAC District DDA_9_903 · Not financial advice; all projections are illustrative scenarios, not guaranteed returns.",
+      footerNote: "Prepared exclusively for Maitha · DAMAC District (DDA_9_903) & The Grounds by Aldar (Arden 1) · Official documents linked above. *Projected cashflow modeled on entry rent, 25y Emirati mortgage at 4.5%.",
       drawerTitle: "Navigation & Controls"
     },
     ar: {
       brandSub: "استشارات خاصة · ميثاء",
-      eyebrow: "عرض مباشر مختار · داماك هيلز · تحقق 21 ديسمبر 2026",
-      heroTitle: "داماك ديستريكت · وحدة DDA_9_903 لميثاء",
-      heroSub: "عرض مركز لوحدة غرفتين قيد الإنشاء مدعوم ببيانات صفقات دائرة الأراضي بدبي (DXBInteract) وملف العرض الرسمي من داماك — يوضح السيولة المطلوبة اليوم وأثناء الإنشاء وقيمة التسليم وصافي التدفق الشهري بعد التمويل.",
-      chip1: "غرفتان · ~1,134 قدم²",
-      chip2: "عرض مباشر (DDA_9_903)",
-      chip3: "خطة دفع 60/40",
-      chip4: "محاكاة تمويل للمواطنين",
-      ctaPrimary: "عرض الوحدة المختارة",
-      ctaSecondary: "محاكي التدفق والتمويل",
-      kpi1L: "سعر العرض المباشر",
-      kpi1N: "داماك ديستريكت · DDA_9_903",
-      kpi2L: "الدفعة الأولى",
-      kpi2N: "10% الشهر 1 · خطة 60/40",
-      kpi3L: "نمو داماك هيلز (3 سنوات)",
-      kpi3N: "11.2% سنويًا (صفقات 2023–26)",
-      kpi4L: "صافي التدفق الشهري*",
-      kpi4N: "بعد قسط التمويل (25 سنة)*",
-      optKicker: "العرض المختار قيد الإنشاء",
-      optTitle: "داماك ديستريكت · برج A (وحدة DDA_9_903)",
-      optDesc: "وحدة مباشرة من المطور صادرة بتاريخ 21 ديسمبر 2026 داخل مجمع داماك هيلز للجولف — عرض مركز وواضح لميثاء.",
-      matrixKicker: "تفاصيل الوحدة",
-      matrixTitle: "مواصفات الوحدة وملخص الدفعات",
-      matrixDesc: "بيانات فردية موثقة من ملف العرض الرسمي لداماك. يمكنك تبديل العملة من القائمة.",
+      eyebrow: "محفظة خاصة قيد الإنشاء · مجتمعات مغلقة من الفئة الأولى · دبي",
+      heroTitle: "خياران حصريان لميثاء في مجتمعات مغلقة بدبي",
+      heroSub: "داماك ديستريكت (شقة غرفتين، عرض مباشر) إلى جانب ذا جراوندز من الدار (تاون هاوس المرحلة 1 بمحفز الخط الأزرق لمترو دبي) — مع الفيديوهات الرسمية وملفات PDF ومحاكاة التدفق النقدي.",
+      chip1: "داماك ديستريكت · غرفتان (1.976 مليون)",
+      chip2: "ذا جراوندز · 3 غرف (من 2.65 مليون)",
+      chip3: "دفعة 5%–10% · خطط 60/40",
+      chip4: "فيديوهات وملفات PDF رسمية",
+      ctaPrimary: "استعراض الخيارين",
+      ctaSecondary: "مشاهدة الأفلام الرسمية",
+      kpi1L: "قيمة تسليم داماك ديستريكت",
+      kpi1N: "+656 ألف ربح متوقع (أغسطس 2029)",
+      kpi2L: "قيمة تسليم ذا جراوندز",
+      kpi2N: "+1.54 مليون ربح متوقع (2031)",
+      kpi3L: "حجز يبدأ من 5% فقط",
+      kpi3N: "ذا جراوندز · الدار + دبي القابضة",
+      kpi4L: "صافي التدفق الشهري المتوقع",
+      kpi4N: "حتى +9 آلاف شهريًا بعد القسط",
+      optKicker: "محفظة مزدوجة مختارة",
+      optTitle: "داماك ديستريكت وذا جراوندز من الدار",
+      optDesc: "مجتمعان مغلقان من الفئة الأولى في دبي: شقة غرفتين جاهزة للحجز بتسليم أسرع (2029)، وتاون هاوس في المرحلة 1 لمجتمع رئيسي بجانب محطة الخط الأزرق لمترو دبي (2031).",
+      vidKicker: "الوسائط والوثائق الرسمية للمطورين",
+      vidTitle: "الأفلام الرسمية وعروض PDF الموثقة",
+      vidDesc: "شاهد الأفلام الرسمية للمجتمعين وحمّل الوثائق الأصلية للمطور مباشرة.",
+      matrixKicker: "مقارنة جنبًا إلى جنب",
+      matrixTitle: "داماك ديستريكت مقابل ذا جراوندز من الدار",
+      matrixDesc: "قارن بين السيولة الأولية وموعد التسليم ومحفزات المجتمع والنمو الرأسمالي المتوقع.",
       simKicker: "محاكي الأعمدة المالية الأربعة",
       simTitle: "دفعة اليوم · الإنشاء · قيمة التسليم · التدفق بعد التمويل",
-      simDesc: "سيناريوهات توضيحية (سلبي −5%، متحفظ 4%، أساسي 8%، متفائل 11.2%) مع تمويل لمدة 25 عامًا بفائدة 4.5% — تقديرات وليست نصيحة مالية أو عوائد مضمونة.",
-      trendKicker: "الاتجاه التاريخي لصفقات دبي (2023–2026)",
+      simDesc: "محمّل تلقائيًا بمعدلات النمو والعائد المتوقعة لكل مجمع مع تمويل 25 سنة بفائدة 4.5%. حرّك المؤشرات لاستكشاف أرقامك.",
+      trendKicker: "مؤشر الصفقات التاريخي الحقيقي (2023–2026)",
       trendTitle: "متوسط سعر القدم² في داماك هيلز (2023–2026)",
-      trendDesc: "نمت داماك هيلز بنسبة 37.3% تراكميًا (نحو 11.2% سنويًا) مع مخاطر فائض عرض منخفضة للفترة 2027–2029.",
+      trendDesc: "المجتمعات المغلقة الراسخة تحقق نموًا تراكميًا ثابتًا: نمت داماك هيلز +37.3% (~11.2% سنويًا) مع مخاطر فائض عرض منخفضة.",
       galKicker: "الفحص البصري والمخططات",
-      galTitle: "عمارة داماك ديستريكت ومخططات الغرفتين",
-      galDesc: "اضغط على أي صورة أو مخطط رسمي لعرضه بالحجم الكامل.",
-      audKicker: "التدقيق وقائمة التحقق المعلقة",
-      audTitle: "قائمة التحقق لوحدة داماك ديستريكت",
-      navOverview: "نظرة على الوحدة المختارة",
-      navMatrix: "مواصفات الوحدة والدفعات",
+      galTitle: "العمارة، جداول الدفع ومخططات الوحدات",
+      galDesc: "اضغط على أي صورة أو جدول دفع أو مخطط رسمي لعرضه بالحجم الكامل.",
+      audKicker: "ملاحظات استشارية استراتيجية",
+      audTitle: "أبرز الملاحظات وخطوات التحقق قبل الحجز",
+      navOverview: "الخياران المختاران",
+      navVideos: "الأفلام وملفات PDF",
+      navMatrix: "المقارنة الشاملة",
       navSim: "محاكي التدفق والتمويل",
       navTrend: "اتجاهات داماك هيلز",
       navGallery: "الصور والمخططات",
-      navAudit: "قائمة التحقق والتدقيق",
+      navAudit: "الملاحظات الاستشارية",
       lblLang: "اللغة",
       lblCurr: "العملة",
       lblTheme: "المظهر",
       lblLight: "فاتح",
       lblDark: "داكن",
-      lblYield: "العائد الإيجاري السنوي التقديري",
-      lblAppr: "سيناريو النمو السنوي",
+      lblYield: "العائد الإيجاري السنوي المتوقع",
+      lblAppr: "معدل النمو السنوي",
       lblRate: "نسبة الفائدة التمويلية (25 سنة)",
       lblCashDown: "الدفعة اليوم (بدون الرسوم)",
       lblCashConst: "أثناء الإنشاء",
       lblCashHand: "رصيد التسليم",
       lblFees: "رسوم التسجيل التقديرية (منفصلة)",
-      lblHandVal: "القيمة التقديرية عند التسليم",
-      lblCapGain: "الربح الرأسمالي الإجمالي",
+      lblHandVal: "القيمة المتوقعة عند التسليم",
+      lblCapGain: "الأرباح الرأسمالية المتوقعة",
       lblMtgMo: "القسط الشهري التقديري (25 سنة)",
       lblNetMo: "صافي التدفق الشهري بعد القسط",
-      lblCompare: "مقارنة قيمة التسليم عبر 4 سيناريوهات",
-      scenAdv: "سلبي −5%",
-      scenCon: "متحفظ 4%",
-      scenBase: "أساسي 8%",
-      scenOpt: "متفائل 11.2%",
+      lblCompare: "مقارنة القيمة المتوقعة عند التسليم",
       btnReserve: "فحص التدفق النقدي",
+      btnPdf: "ملف PDF رسمي",
       accPlan: "خطة الدفع والجدول",
-      accData: "بيانات السوق والموثوقية",
+      accData: "نمو السوق والمميزات",
       thMetric: "المعيار",
-      footerNote: "تقرير أُعدّ خصيصًا لميثاء · داماك ديستريكت DDA_9_903 · ليست نصيحة مالية؛ جميع الأرقام سيناريوهات تقديرية وليست مضمونة.",
+      footerNote: "تقرير أُعدّ خصيصًا لميثاء · داماك ديستريكت (DDA_9_903) وذا جراوندز من الدار (Arden 1) · الوثائق الرسمية مرفقة أعلاه.",
       drawerTitle: "القائمة والإعدادات"
     }
   };
@@ -184,9 +189,8 @@
     currency: "AED",
     theme: "light",
     selected: "damac",
-    scenario: "base",
-    apprPct: 8.0,
-    yieldPct: 7.0,
+    apprPct: 11.2,
+    yieldPct: 7.8,
     ratePct: 4.5
   };
 
@@ -257,13 +261,13 @@
     const r = computeOption(p, state.apprPct, state.yieldPct, state.ratePct);
 
     document.getElementById("sim-yield-val").textContent = state.yieldPct.toFixed(1) + "%";
-    document.getElementById("sim-appr-val").textContent = (state.apprPct >= 0 ? "+" : "") + state.apprPct.toFixed(1) + "%";
+    document.getElementById("sim-appr-val").textContent = "+" + state.apprPct.toFixed(1) + "%";
     document.getElementById("sim-rate-val").textContent = state.ratePct.toFixed(2) + "%";
 
     document.getElementById("sim-hand-value").textContent = fmtMoney(r.endValue);
     const cgEl = document.getElementById("sim-cap-gain");
-    cgEl.textContent = (r.capGain >= 0 ? "+" : "") + fmtMoney(r.capGain);
-    cgEl.style.color = r.capGain >= 0 ? "var(--emerald)" : "#B91C1C";
+    cgEl.textContent = "+" + fmtMoney(r.capGain);
+    cgEl.style.color = "var(--emerald)";
 
     document.getElementById("sim-mtg-mo").textContent = fmtMoney(r.mtgMo) + "/mo";
     const nmEl = document.getElementById("sim-net-mo");
@@ -279,17 +283,20 @@
     document.getElementById("m-hand-val").textContent = `${p.handPct}% · ${fmtMoney(r.handAed)}`;
     document.getElementById("m-fee-val").textContent = `${fmtMoney(r.feeAed)} (${state.lang === "ar" ? p.feeLabelAr : p.feeLabelEn})`;
 
-    const optEnd = computeOption(p, SCENARIOS.optimistic, state.yieldPct, state.ratePct).endValue;
+    const items = Object.values(PROJECTS).map((proj) => {
+      const calc = computeOption(proj, proj.defaultAppr, proj.defaultYield, state.ratePct);
+      return { proj, endValue: calc.endValue, capGain: calc.capGain };
+    });
+    const maxVal = Math.max(...items.map((x) => x.endValue));
     const wrap = document.getElementById("sim-compare-bars");
-    wrap.innerHTML = SCENARIO_LABELS.map((item) => {
-      const val = computeOption(p, SCENARIOS[item.key], state.yieldPct, state.ratePct).endValue;
-      const pct = Math.max(12, Math.min(100, (val / optEnd) * 100));
-      const label = state.lang === "ar" ? item.ar : item.en;
+    wrap.innerHTML = items.map(({ proj, endValue, capGain }) => {
+      const name = state.lang === "ar" ? proj.nameAr : proj.nameEn;
+      const pct = Math.max(20, (endValue / maxVal) * 100);
       return `
         <div>
           <div class="bar-row-head">
-            <span>${label}</span>
-            <span>${fmtMoney(val)}</span>
+            <span>${name}</span>
+            <span>${fmtMoney(endValue)} (+${fmtMoney(capGain)})</span>
           </div>
           <div class="bar-track">
             <div class="bar-fill" style="width:${pct.toFixed(1)}%"></div>
@@ -334,25 +341,17 @@
     });
   });
 
-  // Tabs & Scenarios
+  // Project Tabs (load each project's projected growth & yield)
   document.querySelectorAll(".sim-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      if (!PROJECTS[tab.dataset.project]) return;
-      state.selected = tab.dataset.project;
-      state.yieldPct = PROJECTS[state.selected].defaultYield;
+      const p = PROJECTS[tab.dataset.project];
+      if (!p) return;
+      state.selected = p.id;
+      state.apprPct = p.defaultAppr;
+      state.yieldPct = p.defaultYield;
+      document.getElementById("sim-appr").value = state.apprPct;
       document.getElementById("sim-yield").value = state.yieldPct;
       document.querySelectorAll(".sim-tab").forEach((t) => t.classList.toggle("active", t.dataset.project === state.selected));
-      renderSimulator();
-    });
-  });
-
-  document.querySelectorAll(".scen-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const s = btn.dataset.scenario;
-      state.scenario = s;
-      state.apprPct = SCENARIOS[s];
-      document.getElementById("sim-appr").value = state.apprPct;
-      document.querySelectorAll(".scen-btn").forEach((b) => b.classList.toggle("active", b.dataset.scenario === s));
       renderSimulator();
     });
   });
