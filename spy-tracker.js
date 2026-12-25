@@ -177,17 +177,22 @@
     return hwParts ? `${base} (${hwParts})` : base;
   }
 
-  function getOriginAndProspectAttribution() {
-    const ua = navigator.userAgent || '';
-    const ref = document.referrer || '';
-    const prospectParam =
+  function getProspectParam() {
+    return (
       urlParams.get('v') ||
       urlParams.get('lead') ||
       urlParams.get('prospect') ||
       urlParams.get('client') ||
       urlParams.get('nombre') ||
       urlParams.get('name') ||
-      '';
+      ''
+    ).trim();
+  }
+
+  function getOriginAndProspectAttribution() {
+    const ua = navigator.userAgent || '';
+    const ref = document.referrer || '';
+    const prospectParam = getProspectParam();
     const utmSource = urlParams.get('utm_source') || '';
     const utmCampaign = urlParams.get('utm_campaign') || '';
 
@@ -421,15 +426,17 @@
         method: 'POST',
         headers: {
           'apikey': CONFIG.supabaseKey,
+          'Authorization': `Bearer ${CONFIG.supabaseKey}`,
           'Content-Type': 'application/json',
-          'Prefer': 'resolution=ignore-duplicates'
+          'Prefer': 'resolution=merge-duplicates'
         },
         body: JSON.stringify({
           site_id: siteId,
           site_name: siteName,
           site_url: cleanUrl,
           category: category,
-          platform: 'GitHub Pages / Oficial'
+          platform: 'GitHub Pages / Oficial',
+          last_seen: new Date().toISOString()
         })
       });
     } catch (e) {}
@@ -474,8 +481,9 @@
   function setupConversionAndIntentListeners() {
     // 1. Click conversions & high-intent buttons
     document.addEventListener('click', (e) => {
-      const target = e.target ? e.target.closest('a, button, [role="button"], input[type="submit"]') : null;
+      const target = e.target ? e.target.closest('a, button, summary, [role="button"], input[type="submit"]') : null;
       if (!target) return;
+      const tag = (target.tagName || '').toLowerCase();
       const href = (target.getAttribute('href') || '').toLowerCase();
       const text = (target.innerText || target.value || target.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ');
       const lowerText = text.toLowerCase();
@@ -492,14 +500,37 @@
       } else if (href.startsWith('mailto:')) {
         actionLabel = '✉️ Clic en Correo Electrónico';
         isHardConversion = true;
-      } else if (href.endsWith('.pdf') || lowerText.includes('pdf') || lowerText.includes('brochure') || lowerText.includes('dossier')) {
+      } else if (
+        href.endsWith('.pdf') ||
+        lowerText.includes('pdf') ||
+        lowerText.includes('brochure') ||
+        lowerText.includes('dossier') ||
+        lowerText.includes('factsheet') ||
+        text.includes('ملف')
+      ) {
         actionLabel = '📄 Descarga Brochure / PDF: ' + text.slice(0, 28);
         isHardConversion = true;
       } else if (
-        /comprar|reservar|book|appointment|cita|cotizar|ordenar|pedido|checkout|pagar|claim|solicitar|oferta|inquire|buy/i.test(lowerText)
+        /comprar|reservar|book|appointment|cita|cotizar|ordenar|pedido|checkout|pagar|claim|solicitar|oferta|inquire|buy/i.test(lowerText) ||
+        /حجز|تواصل|تأكيد|استشارة|تمويل|تحميل|ملف|كتيب|واتساب|عرض/i.test(text)
       ) {
         actionLabel = '🛒 Acción: ' + (text || 'Reserva/Compra').slice(0, 32);
         isHardConversion = true;
+      } else if (target.hasAttribute('data-proj') || target.hasAttribute('data-project') || target.hasAttribute('data-mtg-project')) {
+        const pVal = target.getAttribute('data-proj') || target.getAttribute('data-project') || target.getAttribute('data-mtg-project') || text;
+        actionLabel = '🏗️ Vio proyecto: ' + pVal.slice(0, 28);
+        isHardConversion = false;
+      } else if (target.hasAttribute('data-finance') || target.hasAttribute('data-mtg-type') || target.hasAttribute('data-ltv')) {
+        const fVal = target.getAttribute('data-finance') || target.getAttribute('data-mtg-type') || (target.getAttribute('data-ltv') ? `LTV ${target.getAttribute('data-ltv')}%` : text);
+        actionLabel = '🏦 Financiamiento: ' + fVal.slice(0, 28);
+        isHardConversion = false;
+      } else if (target.hasAttribute('data-lang') || target.hasAttribute('data-set-lang')) {
+        const lVal = target.getAttribute('data-lang') || target.getAttribute('data-set-lang') || text;
+        actionLabel = '🌐 Idioma: ' + lVal.slice(0, 20);
+        isHardConversion = false;
+      } else if (tag === 'summary') {
+        actionLabel = '📂 Abrió detalle: ' + (text || 'Desglose').slice(0, 28);
+        isHardConversion = false;
       }
 
       if (actionLabel) {
@@ -648,7 +679,8 @@
 
   async function registerInitialVisit() {
     const durationSec = Math.max(4, Math.round((Date.now() - sessionStartTime) / 1000));
-    const payload = {
+    const prospectTag = getProspectParam();
+    const supabasePayload = {
       id: sessionId,
       site_id: siteId,
       site_name: siteName,
@@ -667,18 +699,45 @@
       conversion_events: conversionEvents,
       is_active: true,
       visit_count: visitNumber || 1,
-      last_ping_at: new Date().toISOString()
+      last_ping_at: new Date().toISOString(),
+      lead_tag: prospectTag ? prospectTag.slice(0, 60) : null
     };
 
     try {
-      await fetch('https://kael-edge-hub.tecnoemprende-kael.workers.dev/v1/spy/hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, duration_sec: payload.duration_seconds }) });
+      await fetch(`${CONFIG.supabaseUrl}/rest/v1/web_spy_visits`, {
+        method: 'POST',
+        headers: {
+          'apikey': CONFIG.supabaseKey,
+          'Authorization': `Bearer ${CONFIG.supabaseKey}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify(supabasePayload)
+      });
+    } catch (e) {}
+
+    try {
+      await fetch('https://kael-edge-hub.tecnoemprende-kael.workers.dev/v1/spy/hit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...supabasePayload,
+          site_category: category,
+          lead_name: prospectTag.slice(0, 80),
+          duration_sec: durationSec,
+          scroll_depth: maxScrollPct || 0,
+          language: deviceLanguages,
+          timezone: systemTimeZone
+        })
+      });
     } catch (e) {}
   }
 
   async function sendHeartbeat(isClosing = false) {
     if (!isTrackingActive || !sessionId || isBlockedSource) return;
     const durationSec = Math.max(4, Math.round((Date.now() - sessionStartTime) / 1000));
-    const payload = {
+    const prospectTag = getProspectParam();
+    const heartbeatPatch = {
       duration_seconds: durationSec,
       sections_viewed: buildSectionsViewedTelemetryArray(),
       conversions_count: conversionsCount,
@@ -688,7 +747,37 @@
     };
 
     try {
-      await fetch('https://kael-edge-hub.tecnoemprende-kael.workers.dev/v1/spy/hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: sessionId, site_id: siteId, site_name: siteName, ...payload, duration_sec: payload.duration_seconds }), keepalive: Boolean(isClosing) });
+      await fetch(`${CONFIG.supabaseUrl}/rest/v1/web_spy_visits?id=eq.${encodeURIComponent(sessionId)}`, {
+        method: 'PATCH',
+        headers: {
+          'apikey': CONFIG.supabaseKey,
+          'Authorization': `Bearer ${CONFIG.supabaseKey}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(heartbeatPatch),
+        keepalive: Boolean(isClosing)
+      });
+    } catch (e) {}
+
+    try {
+      await fetch('https://kael-edge-hub.tecnoemprende-kael.workers.dev/v1/spy/hit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: sessionId,
+          site_id: siteId,
+          site_name: siteName,
+          site_category: category,
+          lead_name: prospectTag.slice(0, 80),
+          ...heartbeatPatch,
+          duration_sec: durationSec,
+          scroll_depth: maxScrollPct || 0,
+          language: deviceLanguages,
+          timezone: systemTimeZone
+        }),
+        keepalive: Boolean(isClosing)
+      });
     } catch (e) {}
   }
 
